@@ -1,3 +1,7 @@
+I recreated the Fake Trillionaire API, then rebuilt the ETL pipeline that merges REST/JSON items and SOAP/XML orders into one SQLite table. I started by converting sku_id from an integer to a string with the "SPTBG-" prefix during transformation, leaving the source API untouched. I changed the model column to String and updated both normalizers. What surprised me was how small the change was once transformation held the rule. I learned the old database would need to be deleted after a model change. Curl results: the ETL trigger succeeded, and all 100 items and 100 orders showed values like "SPTBG-1" and "SPTBG-76". I would like to learn more about schema migrations.
+
+---
+
 ## Curl Test Results
 ```
 curl -X POST http://localhost:8080/api/unified/trigger-etl
